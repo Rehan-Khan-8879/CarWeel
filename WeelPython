@@ -1,0 +1,64 @@
+import time
+import serial
+import keyboard
+
+arduino = serial.Serial(port='COM8',baudrate=9600,timeout=1)
+arduino.reset_input_buffer()
+
+while True:
+    if keyboard.is_pressed('q'):
+        print("Process is stop by user")
+        break
+
+    data = arduino.readline().decode('utf-8',errors='ignore').strip()
+    print(data)
+
+    if data == 'f':
+        keyboard.press('w')
+        keyboard.release('a')
+        keyboard.release('s')
+        keyboard.release('d')
+    if data == 'b':
+        keyboard.press('s')
+        keyboard.release('w')
+        keyboard.release('a')
+        keyboard.release('d')
+    if data == 'l':
+        keyboard.press('a')
+        keyboard.release('w')
+        keyboard.release('s')
+        keyboard.release('d')
+    if data == 'r':
+        keyboard.press('d')
+        keyboard.release('w')
+        keyboard.release('s')
+        keyboard.release('a')
+
+
+    if data == 'fr':
+        keyboard.press('w')
+        keyboard.press('d')
+        keyboard.release('s')
+        keyboard.release('a')
+    if data == 'fl':
+        keyboard.press('w')
+        keyboard.press('a')
+        keyboard.release('s')
+        keyboard.release('d')
+    if data == 'br':
+        keyboard.press('s')
+        keyboard.press('d')
+        keyboard.release('w')
+        keyboard.release('a')
+    if data == 'bl':
+        keyboard.press('s')
+        keyboard.press('a')
+        keyboard.release('w')
+        keyboard.release('d')
+
+    if data == 'stop':
+        keyboard.release('w')
+        keyboard.release('s')
+        keyboard.release('a')
+        keyboard.release('d')
+    
