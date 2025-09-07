@@ -1,0 +1,69 @@
+#define left 2
+#define right 3
+#define forward 4
+#define backward 5
+
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(9600);
+  pinMode(left,INPUT_PULLUP);
+  pinMode(right,INPUT_PULLUP);
+  pinMode(forward,INPUT_PULLUP);
+  pinMode(backward,INPUT_PULLUP);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  int leftv=digitalRead(left);
+  int rightv=digitalRead(right);
+  int forwardv=digitalRead(forward);
+  int backwardv=digitalRead(backward);
+
+  while(1){
+    int leftv=digitalRead(left);
+    int rightv=digitalRead(right);
+    int forwardv=digitalRead(forward);
+    int backwardv=digitalRead(backward);
+
+
+    if(forwardv == 0 && rightv == 0){
+      Serial.println("fr");
+      break;
+    }
+    if(forwardv == 0 && leftv == 0){
+      Serial.println("fl");
+      break;
+    }
+    if(backwardv == 0 && rightv == 0){
+      Serial.println("br");
+      break;
+    }
+    if(backwardv == 0 && leftv == 0){
+      Serial.println("bl");
+      break;
+    }
+    if(leftv == 0){
+      Serial.println("l");
+      break;
+    }
+    if(rightv == 0){
+      Serial.println("r");
+      break;
+    }
+    if(forwardv == 0){
+      Serial.println("f");
+      break;
+    }
+    if(backwardv == 0){
+      Serial.println("b");
+      break;
+    }
+    if(leftv == rightv == forwardv == backwardv == 1){
+      Serial.println("stop");
+      break;
+    }
+    delay(200);
+    
+  }
+
+}
